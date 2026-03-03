@@ -49,27 +49,33 @@ const FloatingImage = () => {
     <div id="story" className="min-h-dvh w-screen bg-black text-blue-50">
       <div className="flex size-full flex-col items-center py-10 pb-24">
         <p className="font-general text-sm uppercase md:text-[10px]">
-          the multiversal ip world
+          EAT THE FOODS YOU LOVE
         </p>
 
         <div className="relative size-full">
           <AnimatedTitle
-            title="the st<b>o</b>ry of <br /> gen-z rule<b>s</b>"
+            title="Your b<b>o</b>dy makes the <br />rule<b>s</b>"
             containerClass="mt-5 pointer-events-none mix-blend-difference relative z-10"
           />
 
           <div className="story-img-container">
             <div className="story-img-mask">
               <div className="story-img-content">
-                <img
+                <video
                   ref={frameRef}
                   onMouseMove={handleMouseMove}
                   onMouseLeave={handleMouseLeave}
                   onMouseUp={handleMouseLeave}
                   onMouseEnter={handleMouseLeave}
-                  src="/img/entrance.webp"
-                  alt="entrance.webp"
-                  className="object-contain"
+                  src="/videos/formamax_sitepromo.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  controlsList="nodownload nofullscreen noremoteplayback"
+                  disablePictureInPicture
+                  className="size-full object-contain object-center"
                 />
               </div>
             </div>
@@ -103,19 +109,17 @@ const FloatingImage = () => {
           </div>
         </div>
 
-        <div className="-mt-80 flex w-full justify-center md:-mt-64 md:me-44 md:justify-end">
+        <div className="mt-8 flex w-full justify-center md:mt-10 md:justify-end md:pe-10">
           <div className="flex h-full w-fit flex-col items-center md:items-start">
             <p className="mt-3 max-w-sm text-center font-circular-web text-violet-50 md:text-start">
-              Where realms converge, lies Zentry and the boundless pillar.
-              Discover its secrets and shape your fate amidst infinite
-              opportunities.
+              Discover our personalized AI approach and shape your life around healthy habits.
             </p>
 
-            <Button
+            {/* <Button
               id="realm-btn"
               title="discover prologue"
               containerClass="mt-5"
-            />
+            /> */}
           </div>
         </div>
       </div>

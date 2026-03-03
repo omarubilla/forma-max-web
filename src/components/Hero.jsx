@@ -17,17 +17,26 @@ const Hero = () => {
   const [loadedVideos, setLoadedVideos] = useState(0);
 
   const totalVideos = 4;
+  const requiredVideoReadyCount = 3;
   const nextVdRef = useRef(null);
 
-  const handleVideoLoad = () => {
+  const handleVideoReady = () => {
     setLoadedVideos((prev) => prev + 1);
   };
 
   useEffect(() => {
-    if (loadedVideos === totalVideos - 1) {
+    if (loadedVideos >= requiredVideoReadyCount) {
       setLoading(false);
     }
-  }, [loadedVideos]);
+  }, [loadedVideos, requiredVideoReadyCount]);
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setLoading(false);
+    }, 6000);
+
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   const handleMiniVdClick = () => {
     setHasClicked(true);
@@ -81,11 +90,13 @@ const Hero = () => {
   });
 
   const getVideoSrc = (index) => `videos/hero-${index}.mp4`;
+  const getHeroImageSrc = () => "img/formaxx_web1.png";
+  const activeMediaIndex = currentIndex === totalVideos - 1 ? 1 : currentIndex;
 
   return (
     <div className="relative h-dvh w-screen overflow-x-hidden">
       {loading && (
-        <div className="flex-center absolute z-[100] h-dvh w-screen overflow-hidden bg-violet-50">
+        <div className="flex-center absolute z-[100] h-dvh w-screen overflow-hidden bg-[#f5f3dc]">
           {/* https://uiverse.io/G4b413l/tidy-walrus-92 */}
           <div className="three-body">
             <div className="three-body__dot"></div>
@@ -109,11 +120,17 @@ const Hero = () => {
                 <video
                   ref={nextVdRef}
                   src={getVideoSrc((currentIndex % totalVideos) + 1)}
+                  autoPlay
                   loop
                   muted
+                  playsInline
+                  preload="metadata"
+                  controlsList="nodownload nofullscreen noremoteplayback"
+                  disablePictureInPicture
                   id="current-video"
                   className="size-64 origin-center scale-150 object-cover object-center"
-                  onLoadedData={handleVideoLoad}
+                  onLoadedData={handleVideoReady}
+                  onError={handleVideoReady}
                 />
               </div>
             </VideoPreview>
@@ -122,50 +139,69 @@ const Hero = () => {
           <video
             ref={nextVdRef}
             src={getVideoSrc(currentIndex)}
-            loop
-            muted
-            id="next-video"
-            className="absolute-center invisible absolute z-20 size-64 object-cover object-center"
-            onLoadedData={handleVideoLoad}
-          />
-          <video
-            src={getVideoSrc(
-              currentIndex === totalVideos - 1 ? 1 : currentIndex
-            )}
             autoPlay
             loop
             muted
-            className="absolute left-0 top-0 size-full object-cover object-center"
-            onLoadedData={handleVideoLoad}
+            playsInline
+            preload="metadata"
+            controlsList="nodownload nofullscreen noremoteplayback"
+            disablePictureInPicture
+            id="next-video"
+            className="absolute-center invisible absolute z-20 size-64 object-cover object-center"
+            onLoadedData={handleVideoReady}
+            onError={handleVideoReady}
           />
+          {activeMediaIndex === 1 ? (
+            <img
+              src={getHeroImageSrc()}
+              alt="Hero background"
+              className="absolute left-0 top-0 size-full object-cover object-center"
+              onLoad={handleVideoReady}
+              onError={handleVideoReady}
+            />
+          ) : (
+            <video
+              src={getVideoSrc(activeMediaIndex)}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              controlsList="nodownload nofullscreen noremoteplayback"
+              disablePictureInPicture
+              className="absolute left-0 top-0 size-full object-cover object-center"
+              onLoadedData={handleVideoReady}
+              onError={handleVideoReady}
+            />
+          )}
         </div>
 
-        <h1 className="special-font hero-heading absolute bottom-5 right-5 z-40 text-blue-75">
-          G<b>A</b>MING
+        <Button
+          id="watch-trailer"
+          title="Get Started"
+          leftIcon={<TiLocationArrow />}
+          containerClass="!absolute bottom-5 left-1/2 z-40 -translate-x-1/2 bg-[#069b7a] text-white flex-center gap-1"
+        />
+
+        <h1 className="special-font hero-heading absolute bottom-5 right-5 z-40 text-[#069b7a]">
+          M<b>A</b>X
         </h1>
 
         <div className="absolute left-0 top-0 z-40 size-full">
           <div className="mt-24 px-5 sm:px-10">
-            <h1 className="special-font hero-heading text-blue-100">
-              performan<b>c</b>e
+            <h1 className="special-font hero-heading text-[#069b7a]">
+              For<b>m</b>a
             </h1>
-
-            <p className="mb-5 max-w-64 font-robert-regular text-blue-100">
-              Enter the Omniverse <br /> Unleash the Play Economy
+            <p className="mb-5 font-robert-regular text-[#069b7a]">
+              a balance between your health, fitness, and life.
             </p>
 
-            <Button
-              id="watch-trailer"
-              title="Watch trailer"
-              leftIcon={<TiLocationArrow />}
-              containerClass="bg-yellow-300 flex-center gap-1"
-            />
           </div>
         </div>
       </div>
 
-      <h1 className="special-font hero-heading absolute bottom-5 right-5 text-black">
-        G<b>A</b>MING
+      <h1 className="special-font hero-heading absolute bottom-5 right-5 text-[#069b7a]">
+        N<b>U</b>TRITI<b>O</b>N
       </h1>
     </div>
   );

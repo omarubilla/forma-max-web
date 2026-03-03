@@ -29,29 +29,35 @@ const About = () => {
   return (
     <div id="about" className="min-h-screen w-screen">
       <div className="relative mb-8 mt-36 flex flex-col items-center gap-5">
-        <p className="font-general text-sm uppercase md:text-[10px]">
-          Welcome to Zentry
+        <p className="font-general text-sm uppercase md:text-[10px] text-[#069b7a]">
+          Welcome to Forma Max
         </p>
 
         <AnimatedTitle
-          title="Disc<b>o</b>ver the world's <br /> largest Gen-Z <b>C</b>ommunity"
-          containerClass="mt-5 !text-black text-center"
+          title="Disc<b>o</b>ver the world's <br /> largest Fitness <b>C</b>ommunity"
+          containerClass="mt-5 !text-[#069b7a] text-center"
         />
 
         <div className="about-subtext">
-          <p>Living by THE CODE begins—your life, now an epic MMORPG</p>
+          <p>Living by "THE SCAN" begins—your life, as an epic FOODIE!</p>
           <p className="text-gray-500">
-            Omni ABX unites every player from countless games and platforms, both
-            digital and physical, into a unified Gen-Z Economy
+            Forma Max unites members via
+            digital and physical games, into a unified fitness culture.
           </p>
         </div>
       </div>
 
       <div className="h-dvh w-screen" id="clip">
         <div className="mask-clip-path about-image">
-          <img
-            src="img/elisSquat.gif"
-            alt="Background"
+          <video
+            src="videos/formamax_webpromo2.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            controlsList="nodownload nofullscreen noremoteplayback"
+            disablePictureInPicture
             className="absolute left-0 top-0 size-full object-cover"
           />
         </div>
